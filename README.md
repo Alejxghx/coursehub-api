@@ -1,4 +1,36 @@
-# CourseHub API — Hasta la semana 12
+# CourseHub API — Hasta la semana 15
+
+## Semana 15 Producción y extensión
+
+Docker multietapa, carga local de 100 solicitudes y microservicio de resumen protegido.
+Consulta [la guía](docs/semana-15.md). Ejecuta docker build -t coursehub-week15:local . y npm run verify:week15.
+
+## Semana 14 Contrato e integración
+
+Swagger en /docs en desarrollo; rutas /v1/courses y /v1/auth.
+Se conservan los alias sin versión. Ejecuta npm run verify:week14 para
+comprobar OpenAPI, JWT, errores y la colección en una base aislada.
+Consulta [la guía](docs/semana-14.md).
+
+## Semana 13 Integración HTTP y automatización
+
+Pruebas e2e con Supertest sobre la API real y PostgreSQL en una base dedicada.
+Cada caso usa un esquema vacío propio y lo elimina al finalizar. Se verifican
+lectura, escritura, JWT, roles, propiedad, validación y persistencia.
+
+```bash
+npm ci
+npm run test:week13
+npm run quality
+npm run demo:week13
+```
+
+Configura primero .env.week13.test como indica [la guía](docs/semana-13.md).
+quality.yml automatiza instalación, análisis, pruebas, build y dos ejecuciones
+HTTP en push y pull_request. dependency-review.yml revisa dependencias en PR.
+La demostración del fallo y la recuperación es local. Una ejecución remota de
+Actions solo existe después de publicar el cambio y comprobarla en GitHub.
+
 
 Cursos, estudiantes y matrículas persistentes en PostgreSQL con NestJS y TypeORM.
 

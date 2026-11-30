@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module.js';
 import { ConfigService } from '@nestjs/config';
+import { configureOpenApi } from './config/openapi.config.js';
 import { configureHttp } from './config/http.config.js';
 
 async function bootstrap() {
@@ -14,6 +15,7 @@ async function bootstrap() {
       transform: true,
     }),
   );
+  configureOpenApi(app);
   const config = app.get(ConfigService);
   await app.listen(config.getOrThrow<number>('PORT'));
 }

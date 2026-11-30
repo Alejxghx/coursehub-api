@@ -1,0 +1,12 @@
+{
+  "environment": "Docker local, Node 24, PostgreSQL 17 host",
+  "route": "/v1/courses",
+  "requests": 100,
+  "concurrency": 4,
+  "errors": 0,
+  "durationMs": 611.14,
+  "p50Ms": 17.06,
+  "p95Ms": 28.93,
+  "maxMs": 257.28,
+  "requestsPerSecond": 163.63
+}

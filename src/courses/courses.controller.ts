@@ -1,3 +1,4 @@
+import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import {
   Body,
   Controller,
@@ -22,6 +23,7 @@ import type { AuthenticatedUser } from '../auth/types/jwt-payload.type.js';
 import { UserRole } from '../users/user-role.enum.js';
 import { UpdateCourseUseCase } from './application/update-course.use-case.js';
 
+@ApiTags('courses')
 @Controller('courses')
 export class CoursesController {
   constructor(
@@ -29,17 +31,28 @@ export class CoursesController {
     private readonly updateCourse: UpdateCourseUseCase,
   ) {}
 
+  @ApiOperation({ summary: 'Listar cursos con items y meta de paginación' })
+  @ApiResponse({ status: 200, description: 'Objeto con items y meta total page limit totalPages' })
+  @ApiResponse({ status: 400, description: 'Consulta inválida' })
   @Get()
   findAll(@Query() query: CoursesQueryDto) {
     return this.coursesService.findAll(query);
   }
 
+  @ApiResponse({ status: 200, description: 'Curso encontrado' })
+  @ApiResponse({ status: 404, description: 'Curso inexistente' })
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.coursesService.findOne(id);
   }
 
+  @ApiOperation({ summary: 'Crear curso como teacher o admin' })
+  @ApiResponse({ status: 201, description: 'Curso creado con propietario tomado del JWT' })
   @Post()
+  @ApiBearerAuth()
+  @ApiResponse({ status: 400, description: 'Entrada inválida' })
+  @ApiResponse({ status: 401, description: 'JWT ausente o inválido' })
+  @ApiResponse({ status: 403, description: 'Rol o propiedad insuficiente' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.TEACHER)
   create(
@@ -49,7 +62,14 @@ export class CoursesController {
     return this.coursesService.create(createCourseDto, actor);
   }
 
+  @ApiOperation({ summary: 'Actualizar como admin o docente propietario' })
+  @ApiResponse({ status: 200, description: 'Curso actualizado' })
+  @ApiResponse({ status: 404, description: 'Curso inexistente' })
   @Patch(':id')
+  @ApiBearerAuth()
+  @ApiResponse({ status: 400, description: 'Entrada inválida' })
+  @ApiResponse({ status: 401, description: 'JWT ausente o inválido' })
+  @ApiResponse({ status: 403, description: 'Rol o propiedad insuficiente' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.TEACHER)
   update(
@@ -60,7 +80,15 @@ export class CoursesController {
     return this.updateCourse.execute(id, updateCourseDto, actor);
   }
 
+  @ApiOperation({ summary: 'Eliminar solo como admin' })
+  @ApiResponse({ status: 200, description: 'Curso eliminado' })
+  @ApiResponse({ status: 404, description: 'Curso inexistente' })
+  @ApiResponse({ status: 409, description: 'Curso con matrículas pendientes' })
   @Delete(':id')
+  @ApiBearerAuth()
+  @ApiResponse({ status: 400, description: 'Entrada inválida' })
+  @ApiResponse({ status: 401, description: 'JWT ausente o inválido' })
+  @ApiResponse({ status: 403, description: 'Rol o propiedad insuficiente' })
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)
   remove(

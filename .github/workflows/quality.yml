@@ -1,0 +1,45 @@
+name: quality
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: coursehub_test
+          POSTGRES_PASSWORD: week13-ci-only
+          POSTGRES_DB: coursehub_week13_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U coursehub_test -d coursehub_week13_test"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      TEST_DATABASE_HOST: localhost
+      TEST_DATABASE_PORT: 5432
+      TEST_DATABASE_USER: coursehub_test
+      TEST_DATABASE_PASSWORD: week13-ci-only
+      TEST_DATABASE_NAME: coursehub_week13_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar desde package-lock
+        run: npm ci
+      - name: Analisis estatico
+        run: npm run lint
+      - name: Pruebas unitarias
+        run: npm test -- --runInBand
+      - name: Compilar la API
+        run: npm run build
+      - name: HTTP primera ejecucion
+        run: npm run test:week13:run
+      - name: HTTP segunda ejecucion
+        run: npm run test:week13:run
