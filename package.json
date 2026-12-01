@@ -41,7 +41,8 @@
     "demo:week13": "node scripts/demonstrate-week13.mjs",
     "verify:week14": "npm run build && node scripts/verify-week14.mjs",
     "start:summary": "node extensions/course-summary.mjs",
-    "verify:week15": "npm run build && node scripts/verify-week15.mjs"
+    "verify:week15": "npm run build && node scripts/verify-week15.mjs",
+    "verify:week16": "npm run build && node scripts/verify-week16.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

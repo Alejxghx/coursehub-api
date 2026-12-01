@@ -1,4 +1,10 @@
-# CourseHub API — Hasta la semana 15
+# CourseHub API — Hasta la semana 16
+
+## Semana 16 Cierre técnico y defensa
+
+Revisión de riesgos y corrección del contrato OpenAPI comprobada contra HTTP.
+Ejecuta npm run verify:week16 y npm run quality con la base aislada.
+Guías: [revisión](docs/semana-16.md) y [defensa](docs/defensa-semana-16.md).
 
 ## Semana 15 Producción y extensión
 
@@ -625,3 +631,4 @@ verificaron nuevamente las 20 solicitudes de sesiones 15 y 16 con sus 50 asercio
 Un login adicional tras detener e iniciar un nuevo proceso de la API confirmó
 la persistencia: 21 solicitudes correctas. La ejecución duró 2,6 segundos y sus
 respuestas seguras están en [la evidencia de Semana 8](output/semana-08-evidencias.md).
+
